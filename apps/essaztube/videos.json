@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T00:49:05.242956+00:00",
+  "updatedAt": "2026-11-28T14:41:48.818726+00:00",
   "channels": [
     {
       "handle": "raisingfloofz",
@@ -61,11 +61,21 @@
       "handle": "Those-fluffy-pupz-q6r",
       "id": "UCMdBjQTdOJhKIt3C-9Luq-Q",
       "name": "Those Fluffy Puppiez 🫧",
-      "avatar": "https://yt3.googleusercontent.com/3skjDWwlN92GDhSr8UwS6pJdMoIE77xdBGxhk8uNxXsGonk2lti-4QbFz7yHImQta9dJw1JJ-A=s900-c-k-c0x00ffffff-no-rj",
+      "avatar": "https://yt3.googleusercontent.com/bgwMEAlXrM_WtwqE9zeOjIF8br6ko0mmAwMTd-58fZO2Q0kJIBYZegd2Jc-lc00ACL5YLbc0nQ=s900-c-k-c0x00ffffff-no-rj",
       "featured": true
     }
   ],
   "videos": [
+    {
+      "id": "zmcevM5FQCA",
+      "channelId": "UCMdBjQTdOJhKIt3C-9Luq-Q",
+      "handle": "Those-fluffy-pupz-q6r",
+      "title": "MERRY CHRISTMAS 🎄",
+      "published": "2026-11-28T02:53:16+00:00",
+      "description": "#christmas #jesus #jesusisking #viral #essa #essacommunity #plush #cute #dog",
+      "thumbnail": "https://i.ytimg.com/vi/zmcevM5FQCA/hqdefault.jpg",
+      "videoType": "unknown"
+    },
     {
       "id": "A403yh-e1RY",
       "channelId": "UCSvMD3HKwg2_RplLji4qr-g",
