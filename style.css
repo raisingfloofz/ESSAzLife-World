@@ -1549,3 +1549,4 @@ body {
 #forgotLoginOverlay{z-index:40000!important}
 
 .account-overlay.show,.confirm-overlay.show{z-index:35000!important}
+#worldJumpApps .jump-card{height:auto;aspect-ratio:1;padding:8px;} #worldJumpApps .jump-card img{width:100%;height:100%;max-width:150px;max-height:150px;object-fit:contain;} .world-page-navigation{flex-wrap:wrap} .retro-dialog{width:min(92%,460px);border:2px solid #179df4;border-radius:18px;padding:24px} .retro-dialog::backdrop{background:#0009} .retro-dialog a,.retro-dialog button{display:inline-block;padding:12px;margin:5px;background:#179df4;color:white;border:0;border-radius:10px;text-decoration:none;}

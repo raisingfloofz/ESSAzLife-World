@@ -1248,6 +1248,7 @@ cloudVerifyForm.addEventListener("submit", async function (event) {
 ========================================================= */
 
 const futureWorldApps = [
+ {id:"batessa",name:"BatESSA",icon:"BatESSA.icon.png",status:"coming",description:["Join MooCow on an 80-level adventure to rescue DaisyBelle from Evil Doctor Streudel!"]},
   {
     id: "snapit",
     name: "ESSAzLife Snapit",
@@ -2069,12 +2070,12 @@ launchUrl: "apps/bookz/index.html",
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeFavorites();});
   renderFavorites();
   // Keep each section on one horizontal page; Coming Soon has its own internal pages.
-  let pages=[];let index=1; // Open on Favorites, immediately right of Just Added.
+  let pages=[];let index=0; // Open on Jump To...
   function repaginate(){
-    track.querySelectorAll('.world-extra-page').forEach(n=>n.remove());
+    track.querySelectorAll('.world-extra-page').forEach(n=>{const key=n.dataset.worldSection;const original=[...track.children].find(p=>p.dataset.worldSection===key&&!p.classList.contains('world-extra-page'));if(!['justadded','favorites'].includes(key)) {const grid=original?.querySelector('.app-launcher');if(grid)grid.append(...n.querySelector('.app-launcher').children);}n.remove();});
     const originalPages=[...track.querySelectorAll('.world-page')];
     // Return any previously paginated cards to the appropriate original page before measuring.
-    for(let section of originalPages){const grid=section.querySelector('.app-launcher');if(!grid)continue;const nodes=[...grid.children];const max=section.dataset.worldSection==='coming'?9:12;if(nodes.length>max){const chunks=[];for(let i=max;i<nodes.length;i+=max)chunks.push(nodes.slice(i,i+max));for(const chunk of chunks){const extra=document.createElement('section');extra.className='world-page world-extra-page';extra.dataset.worldSection=section.dataset.worldSection;const title=document.createElement('h2');title.textContent=section.querySelector('h2')?.textContent+' (continued)';extra.appendChild(title);const g=document.createElement('div');g.className='app-launcher';chunk.forEach(n=>g.appendChild(n));extra.appendChild(g);section.after(extra);section=extra;}}}
+    for(let section of originalPages){const grid=section.querySelector('.app-launcher');if(!grid)continue;const nodes=[...grid.children];const max=section.dataset.worldSection==='jumpto'?Infinity:section.dataset.worldSection==='coming'?9:12;if(nodes.length>max){const chunks=[];for(let i=max;i<nodes.length;i+=max)chunks.push(nodes.slice(i,i+max));for(const chunk of chunks){const extra=document.createElement('section');extra.className='world-page world-extra-page';extra.dataset.worldSection=section.dataset.worldSection;const title=document.createElement('h2');title.textContent=section.querySelector('h2')?.textContent+' (continued)';extra.appendChild(title);const g=document.createElement('div');g.className='app-launcher';chunk.forEach(n=>g.appendChild(n));extra.appendChild(g);section.after(extra);section=extra;}}}
     pages=[...track.querySelectorAll('.world-page')];index=Math.min(index,pages.length-1);show(index);
   }
   function show(i){index=Math.max(0,Math.min(i,pages.length-1));track.style.transform='translateX(-'+(index*100)+'%)';indicator.textContent=pages[index]?.querySelector('h2')?.textContent||names[index]||'World';prev.disabled=index===0;next.disabled=index===pages.length-1;const dots=document.getElementById('worldPageDots');if(dots){dots.replaceChildren();pages.forEach((page,n)=>{const b=document.createElement('button');b.type='button';b.className='world-page-dot'+(n===index?' active':'');b.setAttribute('aria-label','Go to '+(page.querySelector('h2')?.textContent||'page '+(n+1)));b.setAttribute('aria-current',n===index?'page':'false');b.addEventListener('click',()=>show(n));dots.appendChild(b);});}}
@@ -2083,6 +2084,27 @@ launchUrl: "apps/bookz/index.html",
   viewport.addEventListener('touchstart',e=>{if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY;}},{passive:true});
   viewport.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(index+(dx<0?1:-1));},{passive:true});
   viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);});
+
+  const jumpItems = [["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["nobonestaysburied", "No Bone Stays Buried", "nobonestaysburied.png"], ["raisingrebornz", "Raising Rebornz", "raisingrebornz.png"], ["coming", "Coming Soon", "comingsoon.png"]];
+  const jumpGrid=document.getElementById('worldJumpApps');
+  for(const [key,label,file] of jumpItems){
+    const button=document.createElement('button');button.type='button';button.className='app-card jump-card';button.setAttribute('aria-label',label);
+    const img=document.createElement('img');img.src='jumpto/'+file;img.alt=label;button.append(img);
+    button.addEventListener('click',()=>{
+      if(key==='raisingrebornz'||key==='nobonestaysburied'){location.href='apps/'+key+'/index.html';return;}
+      const target=pages.findIndex(p=>p.dataset.worldSection===key);if(target>=0)show(target);
+    });jumpGrid.append(button);
+  }
+  document.getElementById('worldJumpHome').addEventListener('click',()=>show(0));
+  const retroGrid=document.getElementById('worldRetrozApps');
+  // Add released games here only after uploading their actual NDS files.
+  const retroGames=[];
+  for(const game of retroGames){
+    const b=document.createElement('button');b.type='button';b.className='app-card';b.setAttribute('aria-label',game.name);
+    const img=document.createElement('img');img.src='app-icons/'+game.icon;img.alt=game.name;b.append(img);retroGrid.append(b);
+    b.onclick=()=>{const d=document.createElement('dialog');d.className='retro-dialog';const title=document.createElement('h2');title.textContent=game.name;const desc=document.createElement('p');desc.textContent=game.description;const instructions=document.createElement('p');instructions.textContent='Download the NDS file. Copy it to the SD card used by TWiLight Menu++ on your DSi, or the microSD of a compatible DS flashcart. Reinsert the card and launch the game using your homebrew launcher. An unmodified console cannot launch this file directly.';const a=document.createElement('a');a.href=game.file;a.download='';a.textContent='Download';const close=document.createElement('button');close.textContent='Close';close.onclick=()=>d.close();d.append(title,desc,instructions,a,close);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();};
+  }
+  if(!retroGames.length){const p=document.createElement('p');p.className='world-empty-message';p.textContent='Retro games are coming soon!';retroGrid.append(p);}
   repaginate();
   // Refresh when a launch window expires, without requiring users to clear data.
   let lastReleaseDay=nyDate();

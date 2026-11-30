@@ -306,11 +306,12 @@
 
       <div class="world-page-navigation" aria-label="World section navigation">
         <button type="button" id="worldPreviousPage">Previous</button>
-        <span id="worldPageIndicator" aria-live="polite">Favorites</span>
+        <button type="button" id="worldJumpHome">Jump To...</button><span id="worldPageIndicator" aria-live="polite">Jump To...</span>
         <button type="button" id="worldNextPage">Next</button>
       </div>
       <div id="worldPageViewport" class="world-page-viewport" tabindex="0" aria-label="Swipe left or right to change World sections">
         <div id="worldPageTrack" class="world-page-track">
+<section class="world-page" data-world-section="jumpto"><h2>Jump To...</h2><div class="app-launcher" id="worldJumpApps"></div></section>
           <section class="world-page" data-world-section="justadded"><h2>Just Added</h2><p class="world-page-hint">New apps from the past 7 days</p><div class="app-launcher" id="worldJustAddedApps"></div></section>
           <section class="world-page" data-world-section="favorites"><h2><button type="button" id="worldEditFavorites" class="world-favorites-heading">Favorites <span aria-hidden="true">✎</span></button></h2><p class="world-page-hint">Select Favorites to choose your apps.</p><div class="app-launcher" id="worldFavoritesApps"></div></section>
           <section class="world-page" data-world-section="tools"><h2>Tools</h2><div class="app-launcher" id="worldToolsApps"></div></section>
@@ -319,7 +320,8 @@
           <section class="world-page" data-world-section="sims"><h2>Sims</h2><div class="app-launcher" id="worldSimsApps"></div></section>
           <section class="world-page" data-world-section="educational"><h2>Educational</h2><div class="app-launcher" id="worldEducationalApps"></div></section>
           <section class="world-page" data-world-section="media"><h2>Media</h2><div class="app-launcher" id="worldMediaApps"></div></section>
-          <section class="world-page" data-world-section="coming"><h2>Coming Soon</h2><div class="app-launcher" id="comingSoonApps" aria-label="Coming Soon apps"></div></section>
+          <section class="world-page" data-world-section="retroz"><h2>Retroz</h2><div class="app-launcher" id="worldRetrozApps"></div></section>
+<section class="world-page" data-world-section="coming"><h2>Coming Soon</h2><div class="app-launcher" id="comingSoonApps" aria-label="Coming Soon apps"></div></section>
         </div>
       </div>
       <nav id="worldPageDots" class="world-page-dots" aria-label="World page dots"></nav>
