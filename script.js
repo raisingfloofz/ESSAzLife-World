@@ -1248,6 +1248,7 @@ cloudVerifyForm.addEventListener("submit", async function (event) {
 ========================================================= */
 
 const futureWorldApps = [
+  {id:"santa-voidy",name:"Santa Voidy Saves Christmas",icon:"santa-voidy-icon.png",status:"available",launchUrl:"apps/santa-voidy/index.html",description:["Help Santa Voidy save Christmas in this seasonal adventure!"]},
  {id:"batessa",name:"BatESSA",icon:"BatESSA.icon.png",status:"available",launchUrl:"apps/BatESSA/index.html",description:["Join MooCow on an 80-level adventure to rescue DaisyBelle from Evil Doctor Streudel!"]},
   {
     id: "snapit",
@@ -1979,6 +1980,7 @@ launchUrl: "apps/bookz/index.html",
     return `${part('year')}-${part('month')}-${part('day')}`;
   }
   function isJustAdded(id){
+    if(id==='santa-voidy')return nyDate()>='2026-12-01'&&nyDate()<'2027-01-02';
     if(id==='batessa')return nyDate()>='2026-11-30'&&nyDate()<'2026-12-07';
     if(id==='snapit')return nyDate()>='2026-11-27'&&nyDate()<'2026-12-04';
     if(id==='swipez')return nyDate()>='2026-11-25'&&nyDate()<='2026-12-02';
@@ -2007,7 +2009,7 @@ launchUrl: "apps/bookz/index.html",
     node.addEventListener('click',()=>source.click());
     registered.push({id,source,node,section,ready});
     // Seasonal Turkey Voidy lives only in Just Added. Babiez belongs in NFC permanently.
-    if(id==='turkey-voidy-game')return;
+    if(id==='turkey-voidy-game'||id==='santa-voidy')return;
     const target=document.getElementById(section==='coming'?'comingSoonApps':section==='nonessa'?'worldNonessaApps':'world'+section[0].toUpperCase()+section.slice(1)+'Apps');
     if(target)target.appendChild(node);
   }
@@ -2041,7 +2043,7 @@ launchUrl: "apps/bookz/index.html",
     const area=document.getElementById('worldJustAddedApps');
     if(!area)return;
     area.replaceChildren();
-    for(const app of [...registered].sort((a,b)=>{const rank=id=>id==='turkey-voidy-game'?0:id==='babiez'?1:2;return rank(a.id)-rank(b.id);})){
+    for(const app of [...registered].sort((a,b)=>{const rank=id=>id==='santa-voidy'||id==='turkey-voidy-game'?0:id==='babiez'?1:2;return rank(a.id)-rank(b.id);})){
       if(!app.ready || !isJustAdded(app.id))continue;
       if(app.id==='turkey-voidy-game'&&nyDate()>='2026-12-01')continue;
       const clone=app.node.cloneNode(true);
@@ -2061,9 +2063,9 @@ launchUrl: "apps/bookz/index.html",
   let favorites=[];
   try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))favorites=saved.filter(x=>typeof x==='string');}catch(e){}
   const favoriteArea=document.getElementById('worldFavoritesApps');
-  function renderFavorites(){favoriteArea.replaceChildren();for(const app of registered){if(!app.ready||app.id==='turkey-voidy-game'||!favorites.includes(app.id))continue;const clone=app.node.cloneNode(true);clone.addEventListener('click',()=>app.source.click());favoriteArea.appendChild(clone);}if(!favoriteArea.children.length){const p=document.createElement('p');p.className='world-empty-message';p.textContent='No favorites selected yet. Tap Favorites to add some!';favoriteArea.appendChild(p);}}
+  function renderFavorites(){favoriteArea.replaceChildren();for(const app of registered){if(!app.ready||app.id==='turkey-voidy-game'||app.id==='santa-voidy'||!favorites.includes(app.id))continue;const clone=app.node.cloneNode(true);clone.addEventListener('click',()=>app.source.click());favoriteArea.appendChild(clone);}if(!favoriteArea.children.length){const p=document.createElement('p');p.className='world-empty-message';p.textContent='No favorites selected yet. Tap Favorites to add some!';favoriteArea.appendChild(p);}}
   const overlay=document.getElementById('worldFavoritesOverlay'),choices=document.getElementById('worldFavoritesChoices');let draft=[];
-  document.getElementById('worldEditFavorites').addEventListener('click',()=>{draft=[...favorites];choices.replaceChildren();for(const app of registered.filter(a=>a.ready&&a.id!=='turkey-voidy-game')){const button=document.createElement('button');button.type='button';button.textContent=app.node.querySelector('h2')?.textContent||app.id;button.dataset.app=app.id;button.className=draft.includes(app.id)?'is-favorite':'not-favorite';button.addEventListener('click',()=>{if(draft.includes(app.id))draft=draft.filter(x=>x!==app.id);else draft.push(app.id);button.className=draft.includes(app.id)?'is-favorite':'not-favorite';});choices.appendChild(button);}overlay.hidden=false;});
+  document.getElementById('worldEditFavorites').addEventListener('click',()=>{draft=[...favorites];choices.replaceChildren();for(const app of registered.filter(a=>a.ready&&a.id!=='turkey-voidy-game'&&a.id!=='santa-voidy')){const button=document.createElement('button');button.type='button';button.textContent=app.node.querySelector('h2')?.textContent||app.id;button.dataset.app=app.id;button.className=draft.includes(app.id)?'is-favorite':'not-favorite';button.addEventListener('click',()=>{if(draft.includes(app.id))draft=draft.filter(x=>x!==app.id);else draft.push(app.id);button.className=draft.includes(app.id)?'is-favorite':'not-favorite';});choices.appendChild(button);}overlay.hidden=false;});
   function closeFavorites(){overlay.hidden=true;}
   document.getElementById('worldFavoritesCancel').addEventListener('click',closeFavorites);
   document.getElementById('worldFavoritesSave').addEventListener('click',()=>{favorites=[...draft];try{localStorage.setItem(storageKey,JSON.stringify(favorites));}catch(e){}renderFavorites();closeFavorites();});
