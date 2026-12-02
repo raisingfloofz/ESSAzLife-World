@@ -1325,6 +1325,7 @@ const futureWorldApps = [
   },
   {
     "id": "math",
+    "hidden": true,
     "name": "ESSAzLife: Math",
     "icon": "math.games.icon.png",
     "status": "coming-soon",
@@ -1341,16 +1342,6 @@ const futureWorldApps = [
     "launchUrl": "apps/breedz/index.html",
     "description": [
       "An educational ESSAzLife app about animal breeds."
-    ]
-  },
-  {
-    "id": "finderz",
-    "name": "ESSAzLife: Finderz",
-    "icon": "finderz.icon.png",
-    "status": "coming-soon",
-    "launchUrl": "",
-    "description": [
-      "Search a plush encyclopedia, view details, and build I Have It and I Want It lists."
     ]
   },
   {
@@ -1566,6 +1557,7 @@ launchUrl: "apps/bookz/index.html",
   });
 
   for (const app of futureWorldApps) {
+    if (app.hidden) continue;
 
     const card = document.createElement("button");
     card.type = "button";
@@ -1971,7 +1963,7 @@ launchUrl: "apps/bookz/index.html",
   }
 
   const prev=document.getElementById('worldPreviousPage'),next=document.getElementById('worldNextPage'),indicator=document.getElementById('worldPageIndicator');
-  const appSections={batessa:'games',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',finderz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
+  const appSections={batessa:'games',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
   // Seven-day launch windows, in America/New_York calendar dates.
   const worldReleaseDates={'turkey-voidy-game':'2026-11-13',babiez:'2026-11-13',billz:'2026-11-08',daisybelle:'2026-11-11',echoz:'2026-11-08',groceriez:'2026-11-08',moocow:'2026-11-13',calculator:'2026-11-15',essaztube:'2026-11-17'};
   function nyDate(){
