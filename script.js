@@ -1307,8 +1307,8 @@ const futureWorldApps = [
     "id": "helperz",
     "name": "ESSAzLife: Helperz",
     "icon": "helperz.icon.png",
-    "status": "coming-soon",
-    "launchUrl": "",
+    "status": "available",
+    "launchUrl": "apps/Helperz/index.html",
     "description": [
       "A guide to ESSAzLife apps with information, history, tutorials, screenshots, and secrets."
     ]
@@ -1972,6 +1972,7 @@ launchUrl: "apps/bookz/index.html",
     return `${part('year')}-${part('month')}-${part('day')}`;
   }
   function isJustAdded(id){
+    if(id==='helperz')return nyDate()>='2026-12-02'&&nyDate()<'2026-12-10';
     if(id==='santa-voidy')return nyDate()>='2026-12-01'&&nyDate()<'2027-01-02';
     if(id==='batessa')return nyDate()>='2026-11-30'&&nyDate()<'2026-12-07';
     if(id==='snapit')return nyDate()>='2026-11-27'&&nyDate()<'2026-12-04';
