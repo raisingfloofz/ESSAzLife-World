@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "C0Dx0lRCgRw",
+    "title": "Pilot",
+    "description": "As Callie tears down Lacy’s confidence, Ethan tries to comfort her. Viewers meet the sarcastic Old Man Schnauzer and Callie’s brother, Renato.",
+    "season": 1,
+    "episode": 1
+  },
+  {
+    "id": "Q4IaxNLITg0",
+    "title": "The Note",
+    "description": "A mysterious note appears in Lacy’s locker following a humiliating encounter with Callie. Tensions rise between Ethan and Renato as their feelings for Lacy become apparent.",
+    "season": 1,
+    "episode": 2
+  },
+  {
+    "id": "bHT-QGlgoKY",
+    "title": "The Roof",
+    "description": "Ethan confides in Old Man Schnauzer about his feelings for Lacy. A mysterious rooftop encounter and an unexpected discovery in the attic leave him with more questions than answers.",
+    "season": 1,
+    "episode": 3
+  },
+  {
+    "id": "fApFkXksvu8",
+    "title": "Caught",
+    "description": "Douglas fears losing his connection with his daughter. Meanwhile, a confrontation between Lacy and Ethan escalates, resulting in an emotional exploration of mental health.",
+    "season": 1,
+    "episode": 4
+  },
+  {
+    "id": "p--FMm_XflE",
+    "title": "Secretive",
+    "description": "Lacy feels watched as buried family secrets begin to surface. A shocking revelation rocks the Cross household, Renato disappears, and Lacy receives life-altering news.",
+    "season": 1,
+    "episode": 5
+  }
+]
