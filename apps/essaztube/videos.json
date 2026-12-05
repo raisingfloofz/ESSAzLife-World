@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:59:23.944348+00:00",
+  "updatedAt": "2026-12-05T14:50:57.105293+00:00",
   "channels": [
     {
       "handle": "raisingfloofz",
@@ -145,7 +145,8 @@
       "published": "2026-12-03T23:22:28+00:00",
       "description": "#funny #cute #viral #shorts #plush #essa #essacommunity #lol #comedy",
       "thumbnail": "https://i.ytimg.com/vi/f8QEWAKBPFQ/hqdefault.jpg",
-      "videoType": "unknown"
+      "videoType": "short",
+      "durationSeconds": 16
     },
     {
       "id": "9VerQWN5tiY",
@@ -195,7 +196,8 @@
       "published": "2026-12-03T22:40:44+00:00",
       "description": "Though i’ve never dated a guy before because I don’t like guys. I still absolutely love this song. It’s a song that I honestly listen to when things just aren’t going my way. Or sometimes just random stuff happens in my life that I dislike. Either way I absolutely adore this song. I’ll listen to it when I’m happy when I’m sad when I’m mad it’s just a great song, especially for somebody even if they’re not dating or haven’t dated or don’t even like guys or girls.  \n\n\nI’m a lesbian so I like girls",
       "thumbnail": "https://i.ytimg.com/vi/PdqkwCkER8E/hqdefault.jpg",
-      "videoType": "unknown"
+      "videoType": "short",
+      "durationSeconds": 30
     },
     {
       "id": "7dWLKS5bxPY",
