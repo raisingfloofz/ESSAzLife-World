@@ -1249,6 +1249,7 @@ cloudVerifyForm.addEventListener("submit", async function (event) {
 
 const futureWorldApps = [
   {id:"santa-voidy",name:"Santa Voidy Saves Christmas",icon:"santa-voidy-icon.png",status:"available",launchUrl:"apps/santa-voidy/index.html",description:["Help Santa Voidy save Christmas in this seasonal adventure!"]},
+ {id:"retroz",name:"Retroz",icon:"retroz.png",status:"available",launchUrl:"apps/retroz/index.html",description:["Download original ESSAzLife Nintendo DS homebrew games."]},
  {id:"batessa",name:"BatESSA",icon:"BatESSA.icon.png",status:"available",launchUrl:"apps/BatESSA/index.html",description:["Join MooCow on an 80-level adventure to rescue DaisyBelle from Evil Doctor Streudel!"]},
   {
     id: "snapit",
@@ -1510,7 +1511,7 @@ launchUrl: "apps/bookz/index.html",
     previousFocus = document.activeElement;
 
     popupTitle.textContent = app.name;
-    popupIcon.src = (app.id === "breedz" ? "apps/breedz/" : "app-icons/") + app.icon;
+    popupIcon.src = (app.id === "retroz" ? "jumpto/" : app.id === "breedz" ? "apps/breedz/" : "app-icons/") + app.icon;
     popupIcon.alt = app.name;
 
     popupDescription.replaceChildren();
@@ -1571,7 +1572,7 @@ launchUrl: "apps/bookz/index.html",
     );
 
     const img = document.createElement("img");
-    img.src = (app.id === "breedz" ? "apps/breedz/" : "app-icons/") + app.icon;
+    img.src = (app.id === "retroz" ? "jumpto/" : app.id === "breedz" ? "apps/breedz/" : "app-icons/") + app.icon;
     img.alt = app.name;
     card.appendChild(img);
 
@@ -1963,7 +1964,7 @@ launchUrl: "apps/bookz/index.html",
   }
 
   const prev=document.getElementById('worldPreviousPage'),next=document.getElementById('worldNextPage'),indicator=document.getElementById('worldPageIndicator');
-  const appSections={batessa:'games',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
+  const appSections={retroz:'retroz',batessa:'retroz',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
   // Seven-day launch windows, in America/New_York calendar dates.
   const worldReleaseDates={'turkey-voidy-game':'2026-11-13',babiez:'2026-11-13',billz:'2026-11-08',daisybelle:'2026-11-11',echoz:'2026-11-08',groceriez:'2026-11-08',moocow:'2026-11-13',calculator:'2026-11-15',essaztube:'2026-11-17'};
   function nyDate(){
@@ -2011,7 +2012,7 @@ launchUrl: "apps/bookz/index.html",
   const catalog=typeof futureWorldApps!=='undefined'?futureWorldApps:[];
   const catalogNodes=[...document.querySelectorAll('#availableApps > .future-app-card, #comingSoonApps > .future-app-card')];
   catalog.forEach((app,i)=>{
-    const source=catalogNodes.find(n=>n.querySelector('img')?.getAttribute('src')===(app.id==='breedz'?'apps/breedz/':'app-icons/')+app.icon && n.querySelector('h2')?.textContent===app.name);if(!source)return;
+    const source=catalogNodes.find(n=>n.querySelector('img')?.getAttribute('src')===(app.id==='retroz'?'jumpto/':app.id==='breedz'?'apps/breedz/':'app-icons/')+app.icon && n.querySelector('h2')?.textContent===app.name);if(!source)return;
     const ready=app.status==='available'&&!!app.launchUrl;
     const section=ready?(appSections[app.id]||'tools'):'coming';
     register(app.id,source,section,ready);
@@ -2092,15 +2093,6 @@ launchUrl: "apps/bookz/index.html",
     });jumpGrid.append(button);
   }
   document.getElementById('worldJumpHome').addEventListener('click',()=>show(0));
-  const retroGrid=document.getElementById('worldRetrozApps');
-  // Add released games here only after uploading their actual NDS files.
-  const retroGames=[];
-  for(const game of retroGames){
-    const b=document.createElement('button');b.type='button';b.className='app-card';b.setAttribute('aria-label',game.name);
-    const img=document.createElement('img');img.src='app-icons/'+game.icon;img.alt=game.name;b.append(img);retroGrid.append(b);
-    b.onclick=()=>{const d=document.createElement('dialog');d.className='retro-dialog';const title=document.createElement('h2');title.textContent=game.name;const desc=document.createElement('p');desc.textContent=game.description;const instructions=document.createElement('p');instructions.textContent='Download the NDS file. Copy it to the SD card used by TWiLight Menu++ on your DSi, or the microSD of a compatible DS flashcart. Reinsert the card and launch the game using your homebrew launcher. An unmodified console cannot launch this file directly.';const a=document.createElement('a');a.href=game.file;a.download='';a.textContent='Download';const close=document.createElement('button');close.textContent='Close';close.onclick=()=>d.close();d.append(title,desc,instructions,a,close);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();};
-  }
-  if(!retroGames.length){const p=document.createElement('p');p.className='world-empty-message';p.textContent='Retro games are coming soon!';retroGrid.append(p);}
   repaginate();
   // Refresh when a launch window expires, without requiring users to clear data.
   let lastReleaseDay=nyDate();
