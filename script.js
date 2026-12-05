@@ -2140,26 +2140,15 @@ launchUrl: "apps/bookz/index.html",
   setInterval(checkFridayBackup, 15000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkFridayBackup(); });
 })();
-/* Developer surgery banner: December 4, 2026 at 12:01 AM EST. */
+/* Developer recovery banner */
 (function(){
- const banner=document.getElementById('worldChristmasBanner'),count=document.getElementById('christmasCountdown'),title=document.getElementById('christmasBannerTitle');
- const modal=document.getElementById('christmasEventOverlay'),notice=document.getElementById('developerOfflineNotice');
+ const banner=document.getElementById('worldChristmasBanner');
+ const modal=document.getElementById('christmasEventOverlay');
  const open=document.getElementById('christmasWhatsComing'),close=document.getElementById('christmasEventClose');
- if(!banner||!count||!title||!modal||!notice||!open||!close)return;
- const deadline=Date.parse('2026-12-04T00:01:00-05:00');
- function update(){
-  const now=Date.now(),offline=now>=deadline;
-  banner.classList.toggle('developer-offline',offline);
-  notice.hidden=!offline;count.hidden=offline;
-  title.textContent=offline?'DEVELOPER OFFLINE.':'Developer Surgery Countdown...';
-  if(!offline){const secs=Math.ceil((deadline-now)/1000);const d=Math.floor(secs/86400),h=Math.floor(secs%86400/3600),m=Math.floor(secs%3600/60),s=secs%60;count.textContent=`${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;}
-  banner.hidden=false;
- }
+ if(!banner||!modal||!open||!close)return;
+ banner.hidden=false;
  function dismiss(){modal.hidden=true;open.focus();}
- update();setInterval(update,1000);
- window.addEventListener('focus',update);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
- open.addEventListener('click',()=>{update();modal.hidden=false;close.focus();});
+ open.addEventListener('click',()=>{modal.hidden=false;close.focus();});
  close.addEventListener('click',dismiss);
  modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)dismiss();});
