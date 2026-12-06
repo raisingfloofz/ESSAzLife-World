@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T04:39:55.068550+00:00",
+  "updatedAt": "2026-12-06T14:49:59.867994+00:00",
   "channels": [
     {
       "handle": "raisingfloofz",
@@ -40,7 +40,7 @@
       "handle": "KodaESSAS",
       "id": "UCx_1587UYPv82JDai9NZeyg",
       "name": "Magpie pupz!",
-      "avatar": "https://yt3.googleusercontent.com/-nQ4b5BsACSARaHFBshVN-feh4DvnaCizNUD9Vu6a4l9h5rymoMDMQnE6fPfe4TmRvujDVF779I=s900-c-k-c0x00ffffff-no-rj",
+      "avatar": "https://yt3.googleusercontent.com/Klzyw0KnIMwWda3K7v5DRwMA6ONEp1qmN2tDoxGAF_OHSUgPzXb2Xl52mBQODn8W9NCfUlAUmg=s900-c-k-c0x00ffffff-no-rj",
       "featured": true
     },
     {
@@ -66,6 +66,16 @@
     }
   ],
   "videos": [
+    {
+      "id": "ksjDLddOciU",
+      "channelId": "UCMdBjQTdOJhKIt3C-9Luq-Q",
+      "handle": "Those-fluffy-pupz-q6r",
+      "title": "This is what your fav plush that I have says about you💕👍😋",
+      "published": "2026-12-06T13:40:06+00:00",
+      "description": "#funny #douglas #plush #cute #comedy #shorts #essa #essacommunity #viral #dog",
+      "thumbnail": "https://i.ytimg.com/vi/ksjDLddOciU/hqdefault.jpg",
+      "videoType": "unknown"
+    },
     {
       "id": "cbKIVU5r5kM",
       "channelId": "UCfGhoSU_36oPit0wmIaDJPg",
@@ -466,7 +476,8 @@
       "published": "2026-12-01T22:36:21+00:00",
       "description": "",
       "thumbnail": "https://i.ytimg.com/vi/b-V-aSoyVKI/hqdefault.jpg",
-      "videoType": "unknown"
+      "videoType": "short",
+      "durationSeconds": 15
     },
     {
       "id": "QBFWzvzjcZQ",
