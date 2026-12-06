@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T23:35:05.179643+00:00",
+  "updatedAt": "2026-12-06T04:39:55.068550+00:00",
   "channels": [
     {
       "handle": "raisingfloofz",
@@ -66,6 +66,46 @@
     }
   ],
   "videos": [
+    {
+      "id": "cbKIVU5r5kM",
+      "channelId": "UCfGhoSU_36oPit0wmIaDJPg",
+      "handle": "EssaSharkie",
+      "title": "21 days till Essa Christmas  #essa #essacommunity #emotionalsupport",
+      "published": "2026-12-06T04:10:19+00:00",
+      "description": "",
+      "thumbnail": "https://i.ytimg.com/vi/cbKIVU5r5kM/hqdefault.jpg",
+      "videoType": "unknown"
+    },
+    {
+      "id": "Bs8vosg4kuA",
+      "channelId": "UCx_1587UYPv82JDai9NZeyg",
+      "handle": "KodaESSAS",
+      "title": "Please read desc",
+      "published": "2026-12-06T00:13:40+00:00",
+      "description": "This is my early Douglas reveal for the 40 subscriber thing. Yeah if this flops, I will cry bye ￼",
+      "thumbnail": "https://i.ytimg.com/vi/Bs8vosg4kuA/hqdefault.jpg",
+      "videoType": "unknown"
+    },
+    {
+      "id": "9jaGlBDjY3Y",
+      "channelId": "UCMdBjQTdOJhKIt3C-9Luq-Q",
+      "handle": "Those-fluffy-pupz-q6r",
+      "title": "POV: me with Toby :)",
+      "published": "2026-12-06T00:03:17+00:00",
+      "description": "#funny #cute #viral #essa #essacommunity #shorts #comedy #dog #duet #plush",
+      "thumbnail": "https://i.ytimg.com/vi/9jaGlBDjY3Y/hqdefault.jpg",
+      "videoType": "unknown"
+    },
+    {
+      "id": "LTRhjuhoutg",
+      "channelId": "UC0ku6aOVIqhIqBERx5qqozQ",
+      "handle": "CuddlyHowlers",
+      "title": "one of my favorites off screen hehe #essa #essacommunity #plush #stuffedanimals #douglasdog #fyp",
+      "published": "2026-12-05T23:34:39+00:00",
+      "description": "",
+      "thumbnail": "https://i.ytimg.com/vi/LTRhjuhoutg/hqdefault.jpg",
+      "videoType": "unknown"
+    },
     {
       "id": "5mJmEmVSn8w",
       "channelId": "UCSvMD3HKwg2_RplLji4qr-g",
@@ -157,7 +197,8 @@
       "published": "2026-12-04T18:54:54+00:00",
       "description": "",
       "thumbnail": "https://i.ytimg.com/vi/a4qRuaU8VTo/hqdefault.jpg",
-      "videoType": "unknown"
+      "videoType": "short",
+      "durationSeconds": 9
     },
     {
       "id": "akfWbigT4-o",
@@ -238,7 +279,8 @@
       "published": "2026-12-03T22:48:00+00:00",
       "description": "",
       "thumbnail": "https://i.ytimg.com/vi/uURi5hu-oPY/hqdefault.jpg",
-      "videoType": "unknown"
+      "videoType": "short",
+      "durationSeconds": 23
     },
     {
       "id": "PdqkwCkER8E",
@@ -279,7 +321,8 @@
       "published": "2026-12-03T11:11:38+00:00",
       "description": "",
       "thumbnail": "https://i.ytimg.com/vi/HfH4Azm_vV4/hqdefault.jpg",
-      "videoType": "unknown"
+      "videoType": "short",
+      "durationSeconds": 30
     },
     {
       "id": "hYsZqK-IpWE",
