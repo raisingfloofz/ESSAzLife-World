@@ -2084,13 +2084,13 @@ launchUrl: "apps/bookz/index.html",
   viewport.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(index+(dx<0?1:-1));},{passive:true});
   viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);});
 
-  const jumpItems = [["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["nobonestaysburied", "No Bone Stays Buried", "nobonestaysburied.png"], ["raisingrebornz", "Raising Rebornz", "raisingrebornz.png"], ["coming", "Coming Soon", "comingsoon.png"]];
+  const jumpItems = [["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["essazless", "NON-ESSA Apps", "Non-ESSA.png"], ["coming", "Coming Soon", "comingsoon.png"]];
   const jumpGrid=document.getElementById('worldJumpApps');
   for(const [key,label,file] of jumpItems){
     const button=document.createElement('button');button.type='button';button.className='app-card jump-card';button.setAttribute('aria-label',label);
-    const img=document.createElement('img');img.src='jumpto/'+file;img.alt=label;button.append(img);
+    const img=document.createElement('img');img.src=(key==='essazless'?'app-icons/':'jumpto/')+file;img.alt=label;button.append(img);
     button.addEventListener('click',()=>{
-      if(key==='raisingrebornz'||key==='nobonestaysburied'){location.href='apps/'+key+'/index.html';return;}
+      if(key==='essazless'){window.openLessWorld();return;}
       const target=pages.findIndex(p=>p.dataset.worldSection===key);if(target>=0)show(target);
     });jumpGrid.append(button);
   }
@@ -2147,3 +2147,18 @@ launchUrl: "apps/bookz/index.html",
  modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)dismiss();});
 })();
+
+(function(){
+ const hub='https://raisingfloofz.github.io/ESSAzLess-World/';
+ const routes={hub,raisingrebornz:new URL('apps/raisingrebornz/index.html',location.href).href,nbsb:new URL('apps/nobonestaysburied/index.html',location.href).href};
+ const panel=document.createElement('div');panel.hidden=true;panel.style.cssText='position:fixed;inset:0;z-index:25000;background:white;display:flex;flex-direction:column';
+ const back=document.createElement('button');back.textContent='🏠 ESSAzLess-World';back.style.cssText='background:#009c95;color:white;border:0;padding:10px;font-weight:bold';
+ const frame=document.createElement('iframe');frame.title='ESSAzLess-World';frame.style.cssText='border:0;width:100%;flex:1;min-height:0';panel.append(back,frame);document.body.append(panel);panel.style.display='none';let current='';
+ function open(key){if(!routes[key])return;current=key;panel.hidden=false;panel.style.display='flex';back.hidden=key==='hub';frame.src=routes[key];}
+ function close(){panel.hidden=true;panel.style.display='none';frame.src='about:blank';current='';}
+ window.openLessWorld=()=>open('hub');back.onclick=()=>open('hub');
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||current!=='hub'||e.data?.type!=='essazless-nav')return;const key=e.data.key;if(key==='world')close();else if(key==='settings'){close();document.getElementById('settingsButton').click();}else if(key==='raisingrebornz'||key==='nbsb')open(key);});
+ frame.addEventListener('load',()=>{if(current==='hub')frame.contentWindow.postMessage({type:'essazless-greeting',text:document.getElementById('welcomeBackMessage').textContent},location.origin);else if(current){try{const url=frame.contentWindow.location.href;if(url===new URL('index.html',location.href).href||url===new URL('./',location.href).href)open('hub');}catch{}}});
+})();
+
+(function(){let posts=[];const key='essazless-seen';const button=document.getElementById('bulletinButton');const box=document.createElement('div');document.querySelector('#bulletinOverlay .bulletin-intro').after(box);function mark(){if(posts.length)localStorage.setItem(key,posts.map(p=>p.id).join('|'));button.textContent='📢 Updates';}button.addEventListener('click',mark);async function refresh(){try{const r=await fetch('https://raisingfloofz.github.io/ESSAzLess-World/updates.json',{cache:'no-store'});if(!r.ok)return;posts=(await r.json()).filter(p=>typeof p.id==='string'&&typeof p.title==='string'&&typeof p.body==='string');box.replaceChildren();for(const item of posts){const d=document.createElement('div');d.className='bulletin-post';const t=document.createElement('h3');t.textContent='ESSAzLess-World: '+item.title;const p=document.createElement('p');p.textContent=item.body;d.append(t,p);box.append(d);}button.textContent=posts.length&&localStorage.getItem(key)!==posts.map(p=>p.id).join('|')?'💌 Updates':'📢 Updates';}catch{}}refresh();setInterval(refresh,60000);window.addEventListener('focus',refresh);window.addEventListener('storage',refresh);})();
