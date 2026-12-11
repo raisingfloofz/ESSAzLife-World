@@ -2152,10 +2152,10 @@ launchUrl: "apps/bookz/index.html",
  const panel=document.createElement('div');panel.hidden=true;panel.style.cssText='position:fixed;inset:0;z-index:25000;background:white;display:flex;flex-direction:column';
  const back=document.createElement('button');back.textContent='🏠 ESSAzLess-World';back.style.cssText='background:#009c95;color:white;border:0;padding:10px;font-weight:bold';
  const frame=document.createElement('iframe');frame.title='ESSAzLess-World';frame.style.cssText='border:0;width:100%;flex:1;min-height:0';panel.append(back,frame);document.body.append(panel);panel.style.display='none';let current='';
- function open(key){if(!routes[key])return;current=key;panel.hidden=false;panel.style.display='flex';back.hidden=key==='hub';frame.src=routes[key];}
+ function open(key){if(!routes[key])return;current=key;panel.hidden=false;panel.style.display='flex';back.hidden=key==='hub'||key==='wehaveitathome';frame.src=routes[key];}
  function close(){panel.hidden=true;panel.style.display='none';frame.src='about:blank';current='';}
  window.openLessWorld=()=>open('hub');back.onclick=()=>open('hub');
- window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||current!=='hub'||e.data?.type!=='essazless-nav')return;const key=e.data.key;if(key==='world')close();else if(key==='settings'){close();document.getElementById('settingsButton').click();}else if(key==='raisingrebornz'||key==='nbsb'||key==='wehaveitathome')open(key);});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(current==='wehaveitathome'&&e.data?.type==='whiah-nav'){if(e.data.key==='hub')open('hub');else if(e.data.key==='world')close();return;}if(current!=='hub'||e.data?.type!=='essazless-nav')return;const key=e.data.key;if(key==='world')close();else if(key==='settings'){close();document.getElementById('settingsButton').click();}else if(key==='raisingrebornz'||key==='nbsb'||key==='wehaveitathome')open(key);});
  frame.addEventListener('load',()=>{if(current==='hub')frame.contentWindow.postMessage({type:'essazless-greeting',text:document.getElementById('welcomeBackMessage').textContent},location.origin);else if(current){try{const url=frame.contentWindow.location.href;if(url===new URL('index.html',location.href).href||url===new URL('./',location.href).href)open('hub');}catch{}}});
 })();
 
