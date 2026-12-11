@@ -1248,7 +1248,6 @@ cloudVerifyForm.addEventListener("submit", async function (event) {
 ========================================================= */
 
 const futureWorldApps = [
-  {id:"wehaveitathome",name:"We Have It At Home",icon:"WHIAH.icon.png",status:"available",launchUrl:"apps/WeHaveItAtHome/index.html",description:["Discover movies and shows and organize your collection and wishlist."]},
   {id:"santa-voidy",name:"Santa Voidy Saves Christmas",icon:"santa-voidy-icon.png",status:"available",launchUrl:"apps/santa-voidy/index.html",description:["Help Santa Voidy save Christmas in this seasonal adventure!"]},
  {id:"retroz",name:"Retroz",icon:"retroz.png",status:"available",launchUrl:"apps/retroz/index.html",description:["Download original ESSAzLife Nintendo DS homebrew games."]},
  {id:"batessa",name:"BatESSA",icon:"BatESSA.icon.png",status:"available",launchUrl:"apps/BatESSA/index.html",description:["Join MooCow on an 80-level adventure to rescue DaisyBelle from Evil Doctor Streudel!"]},
@@ -1965,7 +1964,7 @@ launchUrl: "apps/bookz/index.html",
   }
 
   const prev=document.getElementById('worldPreviousPage'),next=document.getElementById('worldNextPage'),indicator=document.getElementById('worldPageIndicator');
-  const appSections={wehaveitathome:'shopping',retroz:'retroz',batessa:'retroz',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
+  const appSections={retroz:'retroz',batessa:'retroz',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
   // Seven-day launch windows, in America/New_York calendar dates.
   const worldReleaseDates={'turkey-voidy-game':'2026-11-13',babiez:'2026-11-13',billz:'2026-11-08',daisybelle:'2026-11-11',echoz:'2026-11-08',groceriez:'2026-11-08',moocow:'2026-11-13',calculator:'2026-11-15',essaztube:'2026-11-17'};
   function nyDate(){
@@ -1974,7 +1973,6 @@ launchUrl: "apps/bookz/index.html",
     return `${part('year')}-${part('month')}-${part('day')}`;
   }
   function isJustAdded(id){
-    if(id==='wehaveitathome')return nyDate()>='2026-12-06'&&nyDate()<'2026-12-14';
     if(id==='helperz')return nyDate()>='2026-12-02'&&nyDate()<'2026-12-10';
     if(id==='santa-voidy')return nyDate()>='2026-12-01'&&nyDate()<'2027-01-02';
     if(id==='batessa')return nyDate()>='2026-11-30'&&nyDate()<'2026-12-07';
@@ -2150,14 +2148,14 @@ launchUrl: "apps/bookz/index.html",
 
 (function(){
  const hub='https://raisingfloofz.github.io/ESSAzLess-World/';
- const routes={hub,raisingrebornz:new URL('apps/raisingrebornz/index.html',location.href).href,nbsb:new URL('apps/nobonestaysburied/index.html',location.href).href};
+ const routes={hub,wehaveitathome:new URL('apps/WeHaveItAtHome/index.html',location.href).href,raisingrebornz:new URL('apps/raisingrebornz/index.html',location.href).href,nbsb:new URL('apps/nobonestaysburied/index.html',location.href).href};
  const panel=document.createElement('div');panel.hidden=true;panel.style.cssText='position:fixed;inset:0;z-index:25000;background:white;display:flex;flex-direction:column';
  const back=document.createElement('button');back.textContent='🏠 ESSAzLess-World';back.style.cssText='background:#009c95;color:white;border:0;padding:10px;font-weight:bold';
  const frame=document.createElement('iframe');frame.title='ESSAzLess-World';frame.style.cssText='border:0;width:100%;flex:1;min-height:0';panel.append(back,frame);document.body.append(panel);panel.style.display='none';let current='';
  function open(key){if(!routes[key])return;current=key;panel.hidden=false;panel.style.display='flex';back.hidden=key==='hub';frame.src=routes[key];}
  function close(){panel.hidden=true;panel.style.display='none';frame.src='about:blank';current='';}
  window.openLessWorld=()=>open('hub');back.onclick=()=>open('hub');
- window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||current!=='hub'||e.data?.type!=='essazless-nav')return;const key=e.data.key;if(key==='world')close();else if(key==='settings'){close();document.getElementById('settingsButton').click();}else if(key==='raisingrebornz'||key==='nbsb')open(key);});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||current!=='hub'||e.data?.type!=='essazless-nav')return;const key=e.data.key;if(key==='world')close();else if(key==='settings'){close();document.getElementById('settingsButton').click();}else if(key==='raisingrebornz'||key==='nbsb'||key==='wehaveitathome')open(key);});
  frame.addEventListener('load',()=>{if(current==='hub')frame.contentWindow.postMessage({type:'essazless-greeting',text:document.getElementById('welcomeBackMessage').textContent},location.origin);else if(current){try{const url=frame.contentWindow.location.href;if(url===new URL('index.html',location.href).href||url===new URL('./',location.href).href)open('hub');}catch{}}});
 })();
 
