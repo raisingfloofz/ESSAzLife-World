@@ -1316,7 +1316,7 @@ const futureWorldApps = [
   {
     id: "babiez", name: "ESSAzLife Babiez",
     icon: "Babiez.Icon.png", status: "available",
-    launchUrl: "apps/babiez/index.html",
+    launchUrl: "https://raisingfloofz.github.io/ESSAzLife-Babiez/?from=life",
     description: ["Care for your virtual baby with NFC interactions."]
   },
   {
