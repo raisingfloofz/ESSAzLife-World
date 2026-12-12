@@ -868,9 +868,35 @@ handlerApp.addEventListener("click", function () {
 
 const playModeApp = document.getElementById("playModeApp");
 
-playModeApp.addEventListener("click", function () {
-    window.location.href = "apps/playmode/index.html";
-});
+// Standalone PlayMode runs in the existing World window, with shared origin storage.
+(function () {
+    const url = new URL('/ESSAzLife-PlayMode/', location.origin);
+    let frame = null;
+    let previousOverflow = '';
+    function closePlayMode() {
+        if (!frame) return;
+        frame.remove();
+        frame = null;
+        document.body.style.overflow = previousOverflow;
+        playModeApp.blur();
+    }
+    playModeApp.addEventListener('click', function () {
+        if (frame) return;
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        frame = document.createElement('iframe');
+        frame.title = 'ESSAzLife PlayMode';
+        frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:white;z-index:2147483647;';
+        frame.allow = 'autoplay; fullscreen';
+        frame.allowFullscreen = true;
+        frame.src = url.href;
+        document.body.appendChild(frame);
+    });
+    window.addEventListener('message', function (event) {
+        if (!frame || event.origin !== url.origin || event.source !== frame.contentWindow) return;
+        if (event.data?.type === 'playmode-return-world') closePlayMode();
+    });
+})();
 
 /*-------------------------------------------------------
   OPEN CHOREZ APP
