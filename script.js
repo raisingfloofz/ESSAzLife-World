@@ -1324,7 +1324,7 @@ const futureWorldApps = [
     "name": "ESSAzTube",
     "icon": "ESSAzTube.png",
     "status": "available",
-    "launchUrl": "apps/essaztube/index.html",
+    "launchUrl": "https://raisingfloofz.github.io/ESSAzTube/",
     "description": [
       "Discover ESSA-related YouTube videos and Shorts in one place.",
       "Favorite ESSA channels and find their latest videos."
