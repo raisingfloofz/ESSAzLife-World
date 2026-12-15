@@ -2195,8 +2195,21 @@ launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
  const dialog=document.createElement('dialog');
  dialog.style.cssText='width:min(90vw,420px);border:0;border-radius:20px;padding:24px;text-align:center;box-sizing:border-box;color:#263742;box-shadow:0 12px 40px #0005';
  document.body.append(dialog);
+ const player=document.createElement('dialog');
+ player.style.cssText='width:min(94vw,900px);max-height:90vh;overflow:auto;border:0;border-radius:18px;padding:16px;box-sizing:border-box;color:#263742;background:white;box-shadow:0 12px 40px #0005';
+ document.body.append(player);
+ player.addEventListener('close',()=>player.replaceChildren());
+ function play(b){
+  player.replaceChildren();
+  const header=document.createElement('div');header.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px';
+  const title=document.createElement('h2');title.textContent=b.title;title.style.cssText='font-size:clamp(16px,3vw,22px);margin:0';
+  const close=document.createElement('button');close.type='button';close.textContent='Close ✕';close.style.cssText='flex-shrink:0;padding:10px;border:1px solid #bbb;border-radius:10px;background:white;color:#263742;cursor:pointer';close.onclick=()=>player.close();header.append(title,close);
+  const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+b.videoId;frame.title=b.title;frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;background:black';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+  const footer=document.createElement('p');footer.style.marginBottom='0';const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+b.videoId;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open on YouTube';footer.append(link);
+  player.append(header,frame,footer);player.showModal();
+ }
  async function check(){
-  if(busy||document.hidden||dialog.open||getComputedStyle(document.getElementById('welcomeScreen')).display!=='none')return;
+  if(busy||document.hidden||dialog.open||player.open||getComputedStyle(document.getElementById('welcomeScreen')).display!=='none')return;
   if([...document.querySelectorAll('[role="dialog"],dialog')].some(e=>e!==dialog&&!e.hidden&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0))return;
   busy=true;
   try{
@@ -2212,8 +2225,8 @@ launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
    const desc=document.createElement('p');desc.textContent=b.description||'';
    dialog.append(img,heading,title,desc);
    function mark(){localStorage.setItem(key,JSON.stringify([...new Set([...seen,b.id])]));}
-   for(const [label,action] of [['Watch Now',()=>location.href=root+'?broadcast='+encodeURIComponent(b.id)],['Watch Later',()=>{const k='essazlife-newz-v1';const state=JSON.parse(localStorage.getItem(k)||'{"saved":[],"watched":[]}');state.saved=[...new Set([...(state.saved||[]),b.id])];localStorage.setItem(k,JSON.stringify(state));}],['Dismiss',()=>{}]]){
-    const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:10px;background:#179DF4;color:white;font-weight:bold;cursor:pointer';button.onclick=()=>{try{action();mark();dialog.close();}catch(e){console.warn('Newz action failed',e);}};dialog.append(button);
+   for(const [label,action] of [['Watch Now',()=>play(b)],['Watch Later',()=>{location.href=root+'?broadcast='+encodeURIComponent(b.id)+'&save=1';}],['Dismiss',()=>{}]]){
+    const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:10px;background:#179DF4;color:white;font-weight:bold;cursor:pointer';button.onclick=()=>{try{mark();dialog.close();action();}catch(e){console.warn('Newz action failed',e);}};dialog.append(button);
    }
    dialog.oncancel=()=>mark();dialog.showModal();
   }catch(e){console.warn('Newz check unavailable',e);}finally{busy=false;}

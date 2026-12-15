@@ -1,4 +1,4 @@
-const CACHE_NAME="essazlife-world-v10";
+const CACHE_NAME="essazlife-world-v11";
 const FILES_TO_CACHE=["./","./index.html","./style.css","./script.js","./manifest.json","./ESSAzLife.World.Icon.png","./icons/icon-192.png","./icons/icon-512.png",...['handler','chorez'].flatMap(a=>['index.html','style.css','script.js'].map(f=>'./apps/'+a+'/'+f))];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(FILES_TO_CACHE)));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('essazlife-world-')&&n!==CACHE_NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
