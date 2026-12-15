@@ -1345,7 +1345,7 @@ const futureWorldApps = [
     "name": "Calculator",
     "icon": "calculator.icon.png",
     "status": "available",
-    "launchUrl": "apps/calculator/index.html",
+    "launchUrl": "https://raisingfloofz.github.io/ESSAzLife-Calculator/",
     "description": [
       "A calculator for everyday calculations."
     ]
@@ -1399,7 +1399,7 @@ const futureWorldApps = [
     icon: "Bookz.Icon.png",
     
 status: "available",
-launchUrl: "apps/bookz/index.html",
+launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
 
     description: [
       "A digital library filled with original stories and adventures featuring your favorite ESSAzLife characters!",
@@ -1424,7 +1424,7 @@ launchUrl: "apps/bookz/index.html",
     name: "ESSAzLife Billz",
     icon: "Billz.Icon.png",
     status: "available",
-    launchUrl: "apps/billz/index.html",
+    launchUrl: "https://raisingfloofz.github.io/ESSAzLife-Billz/",
     description: [
       "A financial tracker that helps you budget for bills and savings!",
       "ESSAzLife Billz is designed to teach kids, teens, and even adults better charting and planning practices when it comes to money."
@@ -2108,12 +2108,13 @@ launchUrl: "apps/bookz/index.html",
   viewport.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(index+(dx<0?1:-1));},{passive:true});
   viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);});
 
-  const jumpItems = [["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["essazless", "NON-ESSA Apps", "Non-ESSA.png"], ["coming", "Coming Soon", "comingsoon.png"]];
+  const jumpItems = [["newz", "Newz", "Newz.Icon.png"], ["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["essazless", "NON-ESSA Apps", "Non-ESSA.png"], ["coming", "Coming Soon", "comingsoon.png"]];
   const jumpGrid=document.getElementById('worldJumpApps');
   for(const [key,label,file] of jumpItems){
     const button=document.createElement('button');button.type='button';button.className='app-card jump-card';button.setAttribute('aria-label',label);
-    const img=document.createElement('img');img.src=(key==='essazless'?'app-icons/':'jumpto/')+file;img.alt=label;button.append(img);
+    const img=document.createElement('img');img.src=(['essazless','newz'].includes(key)?'app-icons/':'jumpto/')+file;img.alt=label;button.append(img);
     button.addEventListener('click',()=>{
+      if(key==='newz'){location.href='https://raisingfloofz.github.io/ESSAzLife-Newz/';return;}
       if(key==='essazless'){window.openLessWorld();return;}
       const target=pages.findIndex(p=>p.dataset.worldSection===key);if(target>=0)show(target);
     });jumpGrid.append(button);
@@ -2186,3 +2187,36 @@ launchUrl: "apps/bookz/index.html",
 })();
 
 (function(){let posts=[];const key='essazless-seen';const button=document.getElementById('bulletinButton');const box=document.createElement('div');document.querySelector('#bulletinOverlay .bulletin-intro').after(box);function mark(){if(posts.length)localStorage.setItem(key,posts.map(p=>p.id).join('|'));button.textContent='📢 Updates';}button.addEventListener('click',mark);async function refresh(){try{const r=await fetch('https://raisingfloofz.github.io/ESSAzLess-World/updates.json',{cache:'no-store'});if(!r.ok)return;posts=(await r.json()).filter(p=>typeof p.id==='string'&&typeof p.title==='string'&&typeof p.body==='string');box.replaceChildren();for(const item of posts){const d=document.createElement('div');d.className='bulletin-post';const t=document.createElement('h3');t.textContent='ESSAzLess-World: '+item.title;const p=document.createElement('p');p.textContent=item.body;d.append(t,p);box.append(d);}button.textContent=posts.length&&localStorage.getItem(key)!==posts.map(p=>p.id).join('|')?'💌 Updates':'📢 Updates';}catch{}}refresh();setInterval(refresh,60000);window.addEventListener('focus',refresh);window.addEventListener('storage',refresh);})();
+/* MooCow Newz: check published broadcasts while World is open. */
+(function(){
+ const root='https://raisingfloofz.github.io/ESSAzLife-Newz/';
+ const key='essazlife-world-newz-seen-v1';
+ let busy=false;
+ const dialog=document.createElement('dialog');
+ dialog.style.cssText='width:min(90vw,420px);border:0;border-radius:20px;padding:24px;text-align:center;box-sizing:border-box;color:#263742;box-shadow:0 12px 40px #0005';
+ document.body.append(dialog);
+ async function check(){
+  if(busy||document.hidden||dialog.open||getComputedStyle(document.getElementById('welcomeScreen')).display!=='none')return;
+  if([...document.querySelectorAll('[role="dialog"],dialog')].some(e=>e!==dialog&&!e.hidden&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0))return;
+  busy=true;
+  try{
+   const r=await fetch(root+'newz.json',{cache:'no-store'});if(!r.ok)return;
+   const data=await r.json();if(!Array.isArray(data.broadcasts))return;
+   const seen=JSON.parse(localStorage.getItem(key)||'[]');
+   const b=data.broadcasts.filter(b=>b.popup===true&&typeof b.id==='string'&&typeof b.title==='string'&&/^[\w-]{11}$/.test(b.videoId)&&Date.parse(b.date)<=Date.now()&&!seen.includes(b.id)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+   if(!b||document.hidden||getComputedStyle(document.getElementById('welcomeScreen')).display!=='none')return;
+   dialog.replaceChildren();
+   const img=document.createElement('img');img.src='app-icons/Newz.Icon.png';img.alt='MooCow Newz';img.style.cssText='width:100px;height:100px;object-fit:contain';
+   const heading=document.createElement('h2');heading.textContent='📢 Breaking Newz!';
+   const title=document.createElement('h3');title.textContent=b.title;
+   const desc=document.createElement('p');desc.textContent=b.description||'';
+   dialog.append(img,heading,title,desc);
+   function mark(){localStorage.setItem(key,JSON.stringify([...new Set([...seen,b.id])]));}
+   for(const [label,action] of [['Watch Now',()=>location.href=root+'?broadcast='+encodeURIComponent(b.id)],['Watch Later',()=>{const k='essazlife-newz-v1';const state=JSON.parse(localStorage.getItem(k)||'{"saved":[],"watched":[]}');state.saved=[...new Set([...(state.saved||[]),b.id])];localStorage.setItem(k,JSON.stringify(state));}],['Dismiss',()=>{}]]){
+    const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:10px;background:#179DF4;color:white;font-weight:bold;cursor:pointer';button.onclick=()=>{try{action();mark();dialog.close();}catch(e){console.warn('Newz action failed',e);}};dialog.append(button);
+   }
+   dialog.oncancel=()=>mark();dialog.showModal();
+  }catch(e){console.warn('Newz check unavailable',e);}finally{busy=false;}
+ }
+ check();setInterval(check,30000);window.addEventListener('focus',check);document.addEventListener('visibilitychange',check);
+})();
