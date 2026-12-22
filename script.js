@@ -2012,7 +2012,7 @@ launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
     if(id==='tap')return nyDate()>='2026-11-18'&&nyDate()<='2026-11-25';
     if(id==='driverz')return nyDate()>='2026-11-17'&&nyDate()<='2026-11-24';
     if(id==='dictionary')return nyDate()>='2026-11-17'&&nyDate()<='2026-11-24';
-    if(id==='essaztube')return nyDate()>='2026-11-17'&&nyDate()<='2026-11-24';
+    if(id==='essaztube')return nyDate()>='2026-12-22'&&nyDate()<'2026-12-29';
     if(id==='calculator')return nyDate()>='2026-11-15'&&nyDate()<='2026-11-21';
     const released=worldReleaseDates[id];
     if(!released)return false;
@@ -2064,6 +2064,19 @@ launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
     const area=document.getElementById('worldJustAddedApps');
     if(!area)return;
     area.replaceChildren();
+    // Temporary release shortcuts; do not register in permanent categories or favorites.
+    if(nyDate()>='2026-12-22' && nyDate()<'2026-12-29'){
+      for(const [id,label,icon,url] of [
+        ['rebornztube','RebornzTube','app-icons/RebornzTube.Icon.png','https://raisingfloofz.github.io/RebornzTube/'],
+        ['essaztube-kids','ESSAzTube Kids','app-icons/ESSAzTube.Kids.png','https://raisingfloofz.github.io/ESSAzTube-Kids/'],
+        ['essazos','ESSAzOS','jumpto/ESSAzOS.Icon.png','https://raisingfloofz.github.io/ESSAzOS/']
+      ]){
+        const card=document.createElement('button');card.type='button';card.className='app-card';card.dataset.worldAppId=id;card.setAttribute('aria-label',label);
+        const img=document.createElement('img');img.src=icon;img.alt=label;
+        const heading=document.createElement('h2');heading.textContent=label;
+        card.append(img,heading);card.addEventListener('click',()=>{location.href=url;});area.appendChild(card);
+      }
+    }
     for(const app of [...registered].sort((a,b)=>{const rank=id=>id==='santa-voidy'||id==='turkey-voidy-game'?0:id==='babiez'?1:2;return rank(a.id)-rank(b.id);})){
       if(!app.ready || !isJustAdded(app.id))continue;
       if(app.id==='turkey-voidy-game'&&nyDate()>='2026-12-01')continue;
