@@ -2109,13 +2109,14 @@ launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
   viewport.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(index+(dx<0?1:-1));},{passive:true});
   viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);});
 
-  const jumpItems = [["newz", "Newz", "Newz.Icon.png"], ["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["essazless", "NON-ESSA Apps", "Non-ESSA.png"], ["coming", "Coming Soon", "comingsoon.png"]];
+  const jumpItems = [["newz", "Newz", "Newz.Icon.png"], ["essazos", "ESSAzOS", "ESSAzOS.Icon.png"], ["justadded", "Just Added", "justadded.png"], ["favorites", "Favorites", "favorites.png"], ["tools", "Tools", "tools.png"], ["games", "Games", "games.png"], ["nfc", "NFC", "NFC.png"], ["sims", "Sims", "sims.png"], ["educational", "Educational", "educational.png"], ["retroz", "Retroz", "retroz.png"], ["shopping", "Shopping", "shopping.png"], ["media", "Media", "media.png"], ["essazless", "NON-ESSA Apps", "Non-ESSA.png"], ["coming", "Coming Soon", "comingsoon.png"]];
   const jumpGrid=document.getElementById('worldJumpApps');
   for(const [key,label,file] of jumpItems){
     const button=document.createElement('button');button.type='button';button.className='app-card jump-card';button.setAttribute('aria-label',label);
     const img=document.createElement('img');img.src=(['essazless','newz'].includes(key)?'app-icons/':'jumpto/')+file;img.alt=label;button.append(img);
     button.addEventListener('click',()=>{
       if(key==='newz'){location.href='https://raisingfloofz.github.io/ESSAzLife-Newz/';return;}
+      if(key==='essazos'){location.href='https://raisingfloofz.github.io/ESSAzOS/';return;}
       if(key==='essazless'){window.openLessWorld();return;}
       const target=pages.findIndex(p=>p.dataset.worldSection===key);if(target>=0)show(target);
     });jumpGrid.append(button);
