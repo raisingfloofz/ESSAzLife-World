@@ -1274,6 +1274,7 @@ cloudVerifyForm.addEventListener("submit", async function (event) {
 ========================================================= */
 
 const futureWorldApps = [
+  {id:"babiez2",name:"ESSAzLife Babiez-2",icon:"babiez2.icon.png",status:"available",launchUrl:"https://raisingfloofz.github.io/Babiez-2/?from=life",description:["Care for your baby with interactive, tapless baby care simulations."]},
   {id:"plushyzsort",name:"PlushyzSort",icon:"PlushyzSort.Icon.png",status:"available",launchUrl:"https://raisingfloofz.github.io/PlushyzSort/",description:["Help MooCow sort plushies, yummy items, and gear into matching groups of three!"]},
   {id:"creatorz",name:"ESSAzLife Creatorz",icon:"Creatorz-Icon.png",status:"available",launchUrl:"https://raisingfloofz.github.io/ESSAzLife-Creatorz/",description:["Plan YouTube uploads, generate content ideas, and learn to use YouTube Studio."]},
   {id:"santa-voidy",name:"Santa Voidy Saves Christmas",icon:"santa-voidy-icon.png",status:"available",launchUrl:"apps/santa-voidy/index.html",description:["Help Santa Voidy save Christmas in this seasonal adventure!"]},
@@ -1992,9 +1993,9 @@ launchUrl: "https://raisingfloofz.github.io/ESSAzLifeBookz/",
   }
 
   const prev=document.getElementById('worldPreviousPage'),next=document.getElementById('worldNextPage'),indicator=document.getElementById('worldPageIndicator');
-  const appSections={plushyzsort:'games',creatorz:'tools',retroz:'retroz',batessa:'retroz',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
+  const appSections={babiez2:'sims',plushyzsort:'games',creatorz:'tools',retroz:'retroz',batessa:'retroz',handler:'tools',chorez:'tools',wishez:'shopping',billz:'tools',groceriez:'tools',playmode:'games',daisybelle:'games',moocow:'games',roblox:'games',babiez:'nfc',tap:'nfc',collectorz:'nfc',gearz:'nfc',tapless:'sims',echoz:'sims',math:'educational',breedz:'educational',bookz:'media',dictionary:'educational',swipez:'shopping',snapit:'media',magazine:'media',fibroandfloofz:'media',helperz:'tools',calculator:'tools',cityz:'games',court:'games',driverz:'educational',essaztube:'media'};
   // Seven-day launch windows, in America/New_York calendar dates.
-  const worldReleaseDates={plushyzsort:'2026-12-28',creatorz:'2026-12-20','turkey-voidy-game':'2026-11-13',babiez:'2026-11-13',billz:'2026-11-08',daisybelle:'2026-11-11',echoz:'2026-11-08',groceriez:'2026-11-08',moocow:'2026-11-13',calculator:'2026-11-15',essaztube:'2026-11-17'};
+  const worldReleaseDates={babiez2:'2026-12-28',plushyzsort:'2026-12-28',creatorz:'2026-12-20','turkey-voidy-game':'2026-11-13',babiez:'2026-11-13',billz:'2026-11-08',daisybelle:'2026-11-11',echoz:'2026-11-08',groceriez:'2026-11-08',moocow:'2026-11-13',calculator:'2026-11-15',essaztube:'2026-11-17'};
   function nyDate(){
     const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     const part=t=>parts.find(p=>p.type===t).value;
