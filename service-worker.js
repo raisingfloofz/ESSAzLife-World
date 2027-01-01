@@ -1,5 +1,5 @@
-const CACHE_NAME = 'essazlife-world-v15';
-const CORE = ['./','./index.html','./style.css','./script.js','./style.css?v=world-jan01-pwa-2','./script.js?v=world-jan01-pwa-2'];
+const CACHE_NAME = 'essazlife-world-v16';
+const CORE = ['./','./index.html','./style.css','./script.js','./style.css?v=world-jan01-seasonal-3','./script.js?v=world-jan01-seasonal-3'];
 const OPTIONAL = ['./manifest.json','./ESSAzLife.World.Icon.png','./icons/icon-192.png','./icons/icon-512.png', ...['handler','chorez'].flatMap(a=>['index.html','style.css','script.js'].map(f=>'./apps/'+a+'/'+f))];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{

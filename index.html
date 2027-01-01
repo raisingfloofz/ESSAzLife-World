@@ -24,7 +24,26 @@
     content="#179DF4"
 >
 
-    <link rel="stylesheet" href="style.css?v=world-jan01-pwa-2">
+    <link rel="stylesheet" href="style.css?v=world-jan01-seasonal-3">
+<style>
+.world-header { background: var(--world-season-bg, #179DF4); }
+.world-header .world-brand h1, .world-header #welcomeBackMessage { color: var(--world-season-text, white); }
+</style>
+<script>
+(function(){
+ const themes = [
+ ['#D4AF37','#222','#D4AF37'], ['#FF69B4','#222','#FF69B4'],
+ ['#32A852','#172517','#32A852'], ['#179DF4','white','#179DF4'],
+ ['#C8A2E8','#222','#C8A2E8'], ['#FF8C00','#222','#FF8C00'],
+ ['linear-gradient(110deg,#E32636,#FFFFFF,#1649C5)','#111','#E32636'],
+ ['#FFF2AD','#222','#FFF2AD'], ['#FFD0A1','#222','#FFD0A1'],
+ ['#161616','white','#161616'], ['#805333','white','#805333'],
+ ['linear-gradient(110deg,#D71920,#008F60)','white','#D71920']
+ ];
+ function apply(){const [bg,fg,chrome]=themes[new Date().getMonth()]; const root=document.documentElement; root.style.setProperty('--world-season-bg',bg); root.style.setProperty('--world-season-text',fg); document.querySelector('meta[name="theme-color"]').content=chrome;}
+ apply(); setInterval(apply,60000); window.addEventListener('pageshow',apply); document.addEventListener('visibilitychange',apply);
+})();
+</script>
 </head>
 
 <body>
@@ -615,6 +634,12 @@
         <p class="bulletin-intro">
             News, updates, and announcements from ESSAzLife World.
         </p>
+
+        <div class="bulletin-post">
+            <div class="bulletin-date">January 1, 2027 @ 11:46am</div>
+            <h3>HAPPY NEW YEAR!</h3>
+            <p>Our first app of 2027, ESSAzLife Bakery, is now available under Just Added and Games! Serve treats to the ESSAs, upgrade with new treats each in-game day! Roblox version coming soon!</p>
+        </div>
 
             <div class="bulletin-post">
             <div class="bulletin-date">December 28, 2026 @ 3:41pm</div>
@@ -1757,7 +1782,7 @@
     <button type="button" id="worldBackupFridayDismiss">Got it!</button>
   </div>
 </div>
-<script src="script.js?v=world-jan01-pwa-2"></script>
+<script src="script.js?v=world-jan01-seasonal-3"></script>
 <script type="module" src="firebase.js"></script>
 
 </body>
