@@ -922,32 +922,16 @@ if (chorezApp) {
 ========================================================= */
 
 if ("serviceWorker" in navigator) {
-
-    window.addEventListener("load", function () {
-
-        navigator.serviceWorker
-            .register("./service-worker.js")
-            .then(function (registration) {
-
-    console.log(
-        "ESSAzLife World service worker registered."
-    );
-
-    // Check for a newer version whenever World opens.
-    registration.update().catch(function (error) {
-        console.log(
-            "Update check unavailable:",
-            error
-        );
-    });
-
-})
-            .catch(function (error) {
-                console.error(
-                    "Service worker registration failed:",
-                    error
-                );
-            });
+    window.addEventListener("load", async function () {
+        try {
+            const registration = await navigator.serviceWorker.register("./service-worker.js", {updateViaCache: "none"});
+            const check = () => registration.update().catch(() => {});
+            check();
+            setInterval(() => { if (!document.hidden) check(); }, 60000);
+            window.addEventListener("focus", check);
+            window.addEventListener("online", check);
+            document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+        } catch (error) { console.warn("World update check unavailable", error); }
     });
 }
 
